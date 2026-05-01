@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deteksi Manipulasi Gambar</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔍 Deteksi Manipulasi Gambar</h1>
+            <p class="subtitle">Analisis gambar menggunakan teknik pengolahan citra digital untuk mendeteksi kemungkinan manipulasi</p>
+        </header>
+
+        <!-- Upload Section -->
+        <section class="upload-section" id="upload-section">
+            <div class="upload-area" id="upload-area">
+                <div class="upload-icon">📁</div>
+                <p>Seret & lepas gambar di sini</p>
+                <p class="upload-hint">atau klik untuk memilih file</p>
+                <p class="upload-formats">Format: PNG, JPG, BMP, TIFF, WebP (maks. 16 MB)</p>
+                <input type="file" id="file-input" accept="image/*" hidden>
+            </div>
+            <div class="preview-area" id="preview-area" style="display:none;">
+                <img id="preview-image" alt="Preview">
+                <div class="preview-actions">
+                    <span id="file-name"></span>
+                    <button id="change-btn" class="btn btn-secondary">Ganti Gambar</button>
+                    <button id="analyze-btn" class="btn btn-primary">Analisis Gambar</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Loading -->
+        <section class="loading-section" id="loading-section" style="display:none;">
+            <div class="spinner"></div>
+            <p>Menganalisis gambar... Mohon tunggu.</p>
+        </section>
+
+        <!-- Results -->
+        <section class="results-section" id="results-section" style="display:none;">
+            <!-- Overall Score -->
+            <div class="score-card" id="score-card">
+                <div class="score-circle" id="score-circle">
+                    <span class="score-value" id="score-value">0</span>
+                    <span class="score-label">/ 100</span>
+                </div>
+                <div class="score-info">
+                    <h2 id="verdict-text"></h2>
+                    <p id="verdict-desc"></p>
+                </div>
+            </div>
+
+            <!-- Analysis Tabs -->
+            <div class="tabs">
+                <button class="tab active" data-tab="ela">ELA</button>
+                <button class="tab" data-tab="copy_move">Copy-Move</button>
+                <button class="tab" data-tab="noise">Noise</button>
+                <button class="tab" data-tab="metadata">Metadata</button>
+            </div>
+
+            <!-- Tab Contents -->
+            <div class="tab-content active" id="tab-ela">
+                <h3>Error Level Analysis (ELA)</h3>
+                <p class="analysis-desc" id="ela-desc"></p>
+                <div class="image-compare">
+                    <div class="compare-item">
+                        <h4>Gambar Asli</h4>
+                        <img id="ela-original" alt="Original">
+                    </div>
+                    <div class="compare-item">
+                        <h4>Peta ELA</h4>
+                        <img id="ela-result" alt="ELA Result">
+                    </div>
+                </div>
+                <div class="details-table" id="ela-details"></div>
+            </div>
+
+            <div class="tab-content" id="tab-copy_move">
+                <h3>Deteksi Copy-Move</h3>
+                <p class="analysis-desc" id="cm-desc"></p>
+                <div class="image-compare">
+                    <div class="compare-item">
+                        <h4>Gambar Asli</h4>
+                        <img id="cm-original" alt="Original">
+                    </div>
+                    <div class="compare-item">
+                        <h4>Hasil Deteksi</h4>
+                        <img id="cm-result" alt="Copy-Move Result">
+                    </div>
+                </div>
+                <div class="details-table" id="cm-details"></div>
+            </div>
+
+            <div class="tab-content" id="tab-noise">
+                <h3>Analisis Noise</h3>
+                <p class="analysis-desc" id="noise-desc"></p>
+                <div class="image-compare">
+                    <div class="compare-item">
+                        <h4>Gambar Asli</h4>
+                        <img id="noise-original" alt="Original">
+                    </div>
+                    <div class="compare-item">
+                        <h4>Peta Noise</h4>
+                        <img id="noise-result" alt="Noise Map">
+                    </div>
+                </div>
+                <div class="details-table" id="noise-details"></div>
+            </div>
+
+            <div class="tab-content" id="tab-metadata">
+                <h3>Analisis Metadata</h3>
+                <p class="analysis-desc" id="meta-desc"></p>
+                <div class="warnings-list" id="meta-warnings"></div>
+                <div class="metadata-table" id="meta-table"></div>
+            </div>
+
+            <!-- New Analysis Button -->
+            <div class="new-analysis">
+                <button id="new-analysis-btn" class="btn btn-primary">Analisis Gambar Baru</button>
+            </div>
+        </section>
+
+        <footer>
+            <p>Program Pengolahan Citra Digital — Deteksi Manipulasi Gambar</p>
+            <p class="footer-note">Catatan: Hasil analisis bersifat indikatif dan bukan merupakan bukti forensik definitif.</p>
+        </footer>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
